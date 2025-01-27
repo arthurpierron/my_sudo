@@ -10,7 +10,7 @@
 #include <string.h>
 #include <unistd.h>
 #include <crypt.h>
-
+#include "my.h"
 void print_usage(void)
 {
     printf("Usage: ./my_sudo [-ugEs] [command [args ...]]\n");
@@ -57,7 +57,6 @@ int authenticate_user(const char *username)
     char *encrypted_input = crypt(password, encrypted_password);
     int result = 0;
 
-    encrypted_password = NULL;
     if (!encrypted_password) {
         printf("Failed to retrieve encrypted ");
         printf("password for user %s.\n", username);
@@ -87,4 +86,6 @@ int main(int ac, char **av)
     printf("[my_sudo] password for %s: ", getlogin());
     if (authenticate_user(getlogin()) != 0)
         return 84;
+    if (parse_suoders(getlogin()) == false)
+        fprintf(stderr, "%s is not in the my_sudoers file.\n", getlogin());
 }

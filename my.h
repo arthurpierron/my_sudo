@@ -7,5 +7,11 @@
 
 #ifndef MY_H_
     #define MY_H_
+    #include <stdbool.h>
+
+bool parse_suoders(const char *username);
+char **my_str_to_word_array(char const *str, char *separ);
+int my_strlen(char const *str);
+char *my_strncpy(char *dest, char const *src, int n);
 
 #endif /* MY_H_ */

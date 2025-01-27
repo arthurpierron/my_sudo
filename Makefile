@@ -6,6 +6,11 @@
 ##
 
 SRC = sudo.c \
+	  parse_sudoers.c \
+	  my_str_to_word_array.c \
+	  my_strlen.c \
+	  my_strncpy.c \
+
 
 OBJ = $(SRC:.c=.o)
 
