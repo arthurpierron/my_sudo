@@ -13,5 +13,7 @@ bool parse_suoders(const char *username);
 char **my_str_to_word_array(char const *str, char *separ);
 int my_strlen(char const *str);
 char *my_strncpy(char *dest, char const *src, int n);
+int authenticate_user(const char *username);
+char **my_str_to_word_array_sudo(const char *str, char *sep);
 
 #endif /* MY_H_ */
