@@ -50,7 +50,7 @@ int main(int ac, char **av, char **env)
         print_usage();
         return 0;
     }
-    str = get_user(env);
+    str = handle_flags(ac, av, env);
     if (strcmp("root", str) != 0)
         if (authenticate_user(str) != 0)
             return 84;
