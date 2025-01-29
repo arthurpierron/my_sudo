@@ -21,6 +21,10 @@ char *get_user(char **env)
 {
     char *username = NULL;
 
+    if (env == NULL) {
+        fprintf(stderr, "Error: env is NULL\n");
+        exit(84);
+    }
     for (int i = 0; env[i] != NULL; i++) {
         if (strncmp(env[i], "LOGNAME=", 8) == 0) {
             username = strdup(env[i] + 8);
