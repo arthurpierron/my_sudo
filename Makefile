@@ -11,7 +11,7 @@ SRC = sudo.c \
 	  my_strlen.c \
 	  my_strncpy.c \
 	  handle_password.c \
-
+	  exec.c \
 
 OBJ = $(SRC:.c=.o)
 

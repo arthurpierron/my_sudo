@@ -35,4 +35,6 @@ int main(int ac, char **av)
             return 84;
     if (parse_suoders(str) == false)
         fprintf(stderr, "%s is not in the my_sudoers file.\n", str);
+    my_exec(av[1], &av[1]);
+    return 0;
 }
