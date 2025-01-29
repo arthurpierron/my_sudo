@@ -78,7 +78,6 @@ int authenticate_user(const char *user)
         printf("[my_sudo] password for %s: ", user);
         password = getpass("");
         if (check_password(password, encrypted_password)) {
-            printf("Authentication successful.\n");
             free(encrypted_password);
             return 0;
         }
