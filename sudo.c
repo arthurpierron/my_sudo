@@ -17,7 +17,24 @@ void print_usage(void)
     printf("Usage: ./my_sudo [-ugEs] [command [args ...]]\n");
 }
 
-int main(int ac, char **av)
+char *get_user(char **env)
+{
+    char *username = NULL;
+
+    for (int i = 0; env[i] != NULL; i++) {
+        if (strncmp(env[i], "LOGNAME=", 8) == 0) {
+            username = strdup(env[i] + 8);
+            break;
+        }
+    }
+    if (!username) {
+        fprintf(stderr, "Error: LOGNAME variable not found\n");
+        exit(84);
+    }
+    return username;
+}
+
+int main(int ac, char **av, char **env)
 {
     char *str = NULL;
 
@@ -29,12 +46,14 @@ int main(int ac, char **av)
         print_usage();
         return 0;
     }
-    str = getlogin();
+    str = get_user(env);
     if (strcmp("root", str) != 0)
         if (authenticate_user(str) != 0)
             return 84;
-    if (parse_suoders(str) == false)
+    if (parse_suoders(str) == false) {
         fprintf(stderr, "%s is not in the my_sudoers file.\n", str);
+        return 0;
+    }
     my_exec(av[1], &av[1]);
     return 0;
 }

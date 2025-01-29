@@ -19,7 +19,7 @@ NAME = my_sudo
 
 all:    $(NAME)
 
-CFLAGS = -Wall -W -Wextra -g -lcrypt
+CFLAGS = -Wall -W -Wextra -lcrypt
 
 $(NAME): $(OBJ)
 	gcc -o $(NAME) $(OBJ) $(CFLAGS)
@@ -31,3 +31,8 @@ fclean: clean
 	rm -f $(NAME)
 
 re:	fclean all
+
+bin:	$(OBJ)
+		gcc -o test $(OBJ) $(CFLAGS)
+		sudo chown root:root test
+		sudo chmod u+s ./test
