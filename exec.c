@@ -13,10 +13,10 @@
 void my_exec(char *command, char **args)
 {
     if (!command || !args) {
-        fprintf(stderr, "sudo: Invalid command or arguments\n");
+        fprintf(stderr, "my_sudo: Invalid command or arguments\n");
         exit(1);
     }
     execvp(command, args);
-    fprintf(stderr, "sudo: %s: command not found\n", command);
+    fprintf(stderr, "my_sudo: %s: command not found\n", command);
     exit(1);
 }
