@@ -38,7 +38,7 @@ char *get_user(void)
     char *line = NULL;
     char *username = NULL;
     size_t len = 0;
-    unsigned int uid = geteuid();
+    unsigned int uid = getuid();
 
     if (!file)
         exit(84);
