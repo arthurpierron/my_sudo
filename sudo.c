@@ -17,28 +17,46 @@ void print_usage(void)
     printf("Usage: ./my_sudo [-ugEs] [command [args ...]]\n");
 }
 
-char *get_user(char **env)
+char *extract_username(char *line, unsigned int uid)
 {
-    char *username = NULL;
+    char *token = strtok(line, ":");
+    int user_id = 0;
 
-    if (env == NULL) {
-        fprintf(stderr, "Error: env is NULL\n");
+    for (int i = 0; token && i < 2; i++)
+        token = strtok(NULL, ":");
+    if (!token)
+        return NULL;
+    user_id = atoi(token);
+    if (user_id == (int)uid)
+        return strdup(line);
+    return NULL;
+}
+
+char *get_user(void)
+{
+    FILE *file = fopen("/etc/passwd", "r");
+    char *line = NULL;
+    char *username = NULL;
+    size_t len = 0;
+    unsigned int uid = geteuid();
+
+    if (!file)
         exit(84);
-    }
-    for (int i = 0; env[i] != NULL; i++) {
-        if (strncmp(env[i], "LOGNAME=", 8) == 0) {
-            username = strdup(env[i] + 8);
+    while (getline(&line, &len, file) != -1) {
+        username = extract_username(line, uid);
+        if (username)
             break;
-        }
     }
+    free(line);
+    fclose(file);
     if (!username) {
-        fprintf(stderr, "Error: LOGNAME variable not found\n");
+        fprintf(stderr, "Error: User not found in /etc/passwd\n");
         exit(84);
     }
     return username;
 }
 
-int main(int ac, char **av, char **env)
+int main(int ac, char **av)
 {
     char *str = NULL;
 
@@ -50,7 +68,7 @@ int main(int ac, char **av, char **env)
         print_usage();
         return 0;
     }
-    str = handle_flags(ac, av, env);
+    str = get_user();
     if (strcmp("root", str) != 0)
         if (authenticate_user(str) != 0)
             return 84;

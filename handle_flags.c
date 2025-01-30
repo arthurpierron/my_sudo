@@ -25,7 +25,7 @@ char *flag_u(int ac, char **av, int *i)
     return username;
 }
 
-char *handle_flags(int ac, char **av, char **env)
+char *handle_flags(int ac, char **av)
 {
     char *username = NULL;
 
@@ -33,6 +33,6 @@ char *handle_flags(int ac, char **av, char **env)
         if (strcmp(av[i], "-u") == 0)
             username = flag_u(ac, av, &i);
     if (username == NULL)
-        username = get_user(env);
+        username = get_user();
     return username;
 }
