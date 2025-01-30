@@ -56,9 +56,9 @@ int check_password(const char *password, const char *encrypted_password)
 
 void handle_auth_failure(int attempts, const char *encrypted_password)
 {
-    fprintf(stderr, "Authentication failed.\n");
+    fprintf(stderr, "Sorry, try again.\n");
     if (attempts >= 3) {
-        fprintf(stderr, "Too many failed attempts. Exiting.\n");
+        fprintf(stderr, "my_sudo: 3 fails password attempts.\n");
         free((void *)encrypted_password);
         exit(EXIT_FAILURE);
     }
